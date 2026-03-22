@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡SORPRESA ESTELAR! 🎁🌌</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial Black', sans-serif;
+            overflow: hidden;
+            background-color: #000; /* Negro profundo de base */
+            
+            /* --- GENERACIÓN DEL FONDO ESTRELLADO (PUNTICOS DE LUCERO) CON CSS --- */
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            transition: background 0.1s; /* Para el efecto flash final */
+        }
+
+        /* --- EL REGALO NERVIOSO --- */
+        #gift-container {
+            cursor: pointer;
+            text-align: center;
+            z-index: 10;
+        }
+
+        #gift {
+            font-size: 130px;
+            display: inline-block;
+            animation: shake 0.2s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(2px, 2px) rotate(0deg); }
+            25% { transform: translate(-2px, -3px) rotate(-2deg); }
+            50% { transform: translate(3px, 3px) rotate(2deg); }
+            75% { transform: translate(-3px, 2px) rotate(-1deg); }
+            100% { transform: translate(2px, -2px) rotate(0deg); }
+        }
+
+        p.pregunta {
+            color: yellow;
+            font-weight: bold;
+            font-size: 1.8rem;
+            text-shadow: 2px 2px 4px rgba(255,255,0,0.5);
+            margin-top: -10px;
+        }
+
+        /* --- MENSAJE FINAL CON LETRAS ANIMADAS (GLITCH + JUMP) --- */
+        #mensaje {
+            display: none;
+            z-index: 100;
+        }
+
+        .texto-loco {
+            font-size: 7rem;
+            line-height: 1.1;
+            color: #fff;
+            text-transform: uppercase;
+            display: block;
+            text-shadow: 
+                8px 8px 0px #ff0000, 
+                -8px -8px 0px #00ff00, 
+                12px -12px 0px #0000ff;
+            animation: glitch 0.15s infinite, jump 0.3s infinite alternate;
+        }
+
+        /* Animación Glitch: deforma, estira y cambia colores rápidamente */
+        @keyframes glitch {
+            0% { transform: skew(5deg); filter: hue-rotate(0deg); }
+            25% { transform: skew(-10deg) scale(1.1); filter: hue-rotate(90deg); }
+            50% { transform: skew(15deg) scale(0.9); filter: hue-rotate(180deg); }
+            75% { transform: skew(-5deg) scale(1.2); filter: hue-rotate(270deg); }
+            100% { transform: skew(0deg); filter: hue-rotate(360deg); }
+        }
+
+        /* Animación Jump: Brinco agresivo */
+        @keyframes jump {
+            from { transform: translateY(0); }
+            to { transform: translateY(-70px); }
+        }
+
+        /* Girasoles cayendo de la explosión */
+        .flower { 
+            position: absolute; 
+            font-size: 55px; 
+            animation: fall 1s linear infinite; 
+            z-index: 50; 
+        }
+        @keyframes fall { 
+            to { transform: translateY(110vh) rotate(1080deg) scale(2); } 
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="gift-container" onclick="reveal()">
+        <div id="gift">🎁</div>
+        <p class="pregunta">¿Un regalito estelar para ti?</p>
+    </div>
+
+    <div id="mensaje">
+        <span class="texto-loco">¡BUENOS DÍAS,</span>
+        <span class="texto-loco" style="font-size: 9rem;">CULONA!</span>
+        <div style="font-size: 110px; text-align: center; margin-top: 20px;">🌻✨🌼✨🌻</div>
+    </div>
+
+    <audio id="earrape" src="https://www.myinstants.com/media/sounds/bass-boosted-memes.mp3"></audio>
+
+    <script>
+        function reveal() {
+            // Reproducir sonido saturado a todo volumen
+            const audio = document.getElementById('earrape');
+            audio.volume = 1.0;
+            audio.play();
+
+            // Ocultar regalo, mostrar mensaje
+            document.getElementById('gift-container').style.display = 'none';
+            document.getElementById('mensaje').style.display = 'block';
+            
+            // Efecto Flash Epiléptico del fondo
+            setInterval(() => {
+                document.body.style.backgroundColor = 
+                    document.body.style.backgroundColor === 'red' ? 'yellow' : 'red';
+                
+                // Desactivar temporalmente el fondo estrellado durante el flash para más caos
+                document.body.style.backgroundImage = 
+                    document.body.style.backgroundColor === 'red' ? 'none' : 
+                    'radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px), radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px), radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px)';
+            }, 80);
+
+            // Lluvia masiva y rápida de girasoles
+            setInterval(() => {
+                const f = document.createElement('div');
+                f.classList.add('flower');
+                f.innerHTML = Math.random() > 0.5 ? '🌻' : '🌼';
+                f.style.left = Math.random() * 100 + 'vw';
+                f.style.top = '-70px';
+                f.style.animationDuration = (Math.random() * 0.5 + 0.5) + 's'; // Súper rápido
+                document.body.appendChild(f);
+                
+                // Limpiar elementos para no saturar el navegador
+                setTimeout(() => f.remove(), 1000);
+            }, 25);
+        }
+    </script>
+</body>
+</html>
